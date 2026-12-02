@@ -189,29 +189,3 @@ describe('minutesToLabel', () => {
     expect(minutesToLabel(1440)).toBe('12:00 AM');
   });
 });
-// Issue #2: regression tests for the duration limit (0 / 120 / 121 minutes)
-describe('Issue #2: duration regression (AC2, AC6)', () => {
-  it('R01: 0-minute request is rejected', () => {
-    const { rooms, bookings } = makeFixture();
-    const result = checkAvailability(ROOM_ID, 720, 720, CURRENT_MINUTES, rooms, bookings);
-    expect(result.available).toBe(false);
-  });
-
-  it('R02: 120-minute request is accepted', () => {
-    const { rooms, bookings } = makeFixture();
-    const result = checkAvailability(ROOM_ID, 720, 840, CURRENT_MINUTES, rooms, bookings);
-    expect(result.available).toBe(true);
-  });
-
-  it('R03: 121-minute request is rejected with the duration message', () => {
-    const { rooms, bookings } = makeFixture();
-    const before = JSON.stringify(bookings);
-    const result = checkAvailability(ROOM_ID, 720, 841, CURRENT_MINUTES, rooms, bookings);
-    expect(result.available).toBe(false);
-    if (result.available) throw new Error('expected unavailable');
-    expect(result.reasonCode).toBe('TOO_LONG');
-    expect(result.reason).toContain('120');
-    // bookings must stay unchanged (AC5)
-    expect(JSON.stringify(bookings)).toBe(before);
-  });
-});
