@@ -49,7 +49,7 @@ export function validateTimeInterval(
 
   // AC2: max 120 minutes
   if (end - start > 120) {
-    return { code: 'TOO_LONG', reason: 'Bookings cannot exceed 120 minutes.' };
+    return { code: 'TOO_LONG', reason: `Requested ${end - start} minutes, but the maximum is 120. Please shorten your booking.` };
   }
 
   return null;
